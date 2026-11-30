@@ -2,19 +2,6 @@
 
 Library           RequestsLibrary
 
-*** Variables ***
-
-${BASE_URL}       https://jsonplaceholder.typicode.com
-
-*** Test Cases ***
-
-Consulta usuario teste
-    [Documentation]    Esse teste tem como objetivo consultar  a lista de usuario de um sistema.
-    [Tags]    consulta
-    Consultar usuario
-    Criar Usuarios JsonPlace
-
-
 *** keywords ***
 Consultar usuario
     ${response} =    GET    ${BASE_URL}/users/2
@@ -29,3 +16,4 @@ Criar Usuarios JsonPlace
 
     ${response}=    POST     ${BASE_URL}/users    json=${body}
     Status Should Be    201
+    
